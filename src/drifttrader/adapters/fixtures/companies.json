@@ -1,0 +1,328 @@
+{
+  "ACME": {
+    "profile": {
+      "symbol": "ACME",
+      "name": "Acme Industrial Corp",
+      "cik": "0000901111",
+      "sector": "Industrials",
+      "industry": "Machinery",
+      "market_cap": 2100000000,
+      "is_adr": false,
+      "ipo_date": "2014-05-20"
+    },
+    "bars": {
+      "base_price": 100.0,
+      "base_volume": 400000,
+      "drift_after_reaction": 0.003,
+      "reaction": {
+        "gap_open_pct": 0.05,
+        "day_return_pct": 0.08,
+        "clv": 0.85,
+        "volume_mult": 3.2
+      }
+    }
+  },
+  "BOLT": {
+    "profile": {
+      "symbol": "BOLT",
+      "name": "Bolt Semiconductor Inc",
+      "cik": "0000902222",
+      "sector": "Information Technology",
+      "industry": "Semiconductors",
+      "market_cap": 1500000000,
+      "is_adr": false,
+      "ipo_date": "2019-11-02"
+    },
+    "bars": {
+      "base_price": 42.0,
+      "base_volume": 900000,
+      "drift_after_reaction": 0.002,
+      "reaction": {
+        "gap_open_pct": 0.04,
+        "day_return_pct": 0.06,
+        "clv": 0.72,
+        "volume_mult": 2.6
+      }
+    }
+  },
+  "CRWN": {
+    "profile": {
+      "symbol": "CRWN",
+      "name": "Crown Retail Group",
+      "cik": "0000903333",
+      "sector": "Consumer Discretionary",
+      "industry": "Specialty Retail",
+      "market_cap": 900000000,
+      "is_adr": false,
+      "ipo_date": "2016-03-15"
+    },
+    "bars": {
+      "base_price": 18.0,
+      "base_volume": 1200000,
+      "drift_after_reaction": -0.002,
+      "reaction": {
+        "gap_open_pct": 0.05,
+        "day_return_pct": 0.005,
+        "clv": 0.3,
+        "volume_mult": 2.9
+      }
+    }
+  },
+  "DELT": {
+    "profile": {
+      "symbol": "DELT",
+      "name": "Delta Therapeutics",
+      "cik": "0000904444",
+      "sector": "Health Care",
+      "industry": "Biotechnology",
+      "market_cap": 5000000000,
+      "is_adr": false,
+      "ipo_date": "2013-09-09"
+    },
+    "bars": {
+      "base_price": 65.0,
+      "base_volume": 500000,
+      "drift_after_reaction": -0.001,
+      "reaction": {
+        "gap_open_pct": -0.02,
+        "day_return_pct": -0.04,
+        "clv": 0.25,
+        "volume_mult": 2.1
+      }
+    }
+  },
+  "EGGO": {
+    "profile": {
+      "symbol": "EGGO",
+      "name": "Egret Financial Holdings",
+      "cik": "0000905555",
+      "sector": "Financials",
+      "industry": "Regional Banks",
+      "market_cap": 620000000,
+      "is_adr": false,
+      "ipo_date": "2010-06-30"
+    },
+    "bars": {
+      "base_price": 27.0,
+      "base_volume": 300000,
+      "drift_after_reaction": 0.002,
+      "reaction": {
+        "gap_open_pct": 0.035,
+        "day_return_pct": 0.05,
+        "clv": 0.68,
+        "volume_mult": 2.4
+      }
+    }
+  },
+  "MEGA": {
+    "profile": {
+      "symbol": "MEGA",
+      "name": "Megalith Platforms Inc",
+      "cik": "0000906666",
+      "sector": "Information Technology",
+      "industry": "Software",
+      "market_cap": 50000000000,
+      "is_adr": false,
+      "ipo_date": "2004-08-19"
+    },
+    "bars": {
+      "base_price": 310.0,
+      "base_volume": 5000000,
+      "drift_after_reaction": 0.001,
+      "reaction": {
+        "gap_open_pct": 0.03,
+        "day_return_pct": 0.04,
+        "clv": 0.7,
+        "volume_mult": 2.2
+      }
+    }
+  },
+  "FLUX": {
+    "profile": {
+      "symbol": "FLUX",
+      "name": "Fluxion Devices Inc",
+      "cik": "0000907777",
+      "sector": "Information Technology",
+      "industry": "Electronic Equipment",
+      "market_cap": 3200000000,
+      "is_adr": false,
+      "ipo_date": "2017-04-12"
+    },
+    "bars": {
+      "base_price": 88.0,
+      "base_volume": 600000,
+      "drift_after_reaction": 0.001,
+      "reaction": {
+        "gap_open_pct": 0.04,
+        "day_return_pct": 0.05,
+        "clv": 0.7,
+        "volume_mult": 2.5
+      }
+    }
+  },
+  "GYRO": {
+    "profile": {
+      "symbol": "GYRO",
+      "name": "Gyroscope Logistics Corp",
+      "cik": "0000908888",
+      "sector": "Industrials",
+      "industry": "Air Freight & Logistics",
+      "market_cap": 4800000000,
+      "is_adr": false,
+      "ipo_date": "2012-10-03"
+    },
+    "bars": {
+      "base_price": 54.0,
+      "base_volume": 900000,
+      "drift_after_reaction": 0.002,
+      "reaction": {
+        "gap_open_pct": 0.05,
+        "day_return_pct": 0.07,
+        "clv": 0.8,
+        "volume_mult": 2.8
+      }
+    }
+  },
+  "HALO": {
+    "profile": {
+      "symbol": "HALO",
+      "name": "Halocline Materials Ltd",
+      "cik": "0000909999",
+      "sector": "Materials",
+      "industry": "Specialty Chemicals",
+      "market_cap": 1100000000,
+      "is_adr": false,
+      "ipo_date": "2015-06-24"
+    },
+    "bars": {
+      "base_price": 33.0,
+      "base_volume": 700000,
+      "drift_after_reaction": 0.001,
+      "reaction": {
+        "gap_open_pct": 0.04,
+        "day_return_pct": 0.05,
+        "clv": 0.75,
+        "volume_mult": 2.3
+      }
+    }
+  },
+  "JUNO": {
+    "profile": {
+      "symbol": "JUNO",
+      "name": "Juno Fitness Brands",
+      "cik": "0000910101",
+      "sector": "Consumer Discretionary",
+      "industry": "Leisure Products",
+      "market_cap": 750000000,
+      "is_adr": false,
+      "ipo_date": "2018-02-14"
+    },
+    "bars": {
+      "base_price": 12.5,
+      "base_volume": 800000,
+      "drift_after_reaction": 0.002,
+      "reaction": {
+        "gap_open_pct": 0.03,
+        "day_return_pct": 0.045,
+        "clv": 0.65,
+        "volume_mult": 2.2
+      }
+    }
+  },
+  "KAPT": {
+    "profile": {
+      "symbol": "KAPT",
+      "name": "Kaput Robotics Inc",
+      "cik": "0000911111",
+      "sector": "Communication Services",
+      "industry": "Interactive Media",
+      "market_cap": 1200000000,
+      "is_adr": false,
+      "ipo_date": "2016-08-11"
+    },
+    "bars": {
+      "base_price": 24.0,
+      "base_volume": 500000,
+      "drift_after_reaction": 0.0,
+      "delist_date": "2026-08-10",
+      "reaction": {
+        "gap_open_pct": 0.04,
+        "day_return_pct": 0.05,
+        "clv": 0.7,
+        "volume_mult": 2.5
+      }
+    }
+  },
+  "TRIP": {
+    "profile": {
+      "symbol": "TRIP",
+      "name": "TripleWave Systems",
+      "cik": "0000912222",
+      "sector": "Health Care",
+      "industry": "Health Care Equipment",
+      "market_cap": 1800000000,
+      "is_adr": false,
+      "ipo_date": "2014-03-27"
+    },
+    "bars": {
+      "base_price": 41.0,
+      "base_volume": 450000,
+      "drift_after_reaction": 0.001,
+      "halt_dates": [
+        "2026-07-28"
+      ],
+      "reaction": {
+        "gap_open_pct": 0.035,
+        "day_return_pct": 0.045,
+        "clv": 0.68,
+        "volume_mult": 2.3
+      }
+    }
+  },
+  "DIPR": {
+    "profile": {
+      "symbol": "DIPR",
+      "name": "Dipper Outdoor Brands",
+      "cik": "0000913333",
+      "sector": "Consumer Discretionary",
+      "industry": "Leisure Products",
+      "market_cap": 800000000,
+      "is_adr": false,
+      "ipo_date": "2013-05-02"
+    },
+    "bars": {
+      "base_price": 15.0,
+      "base_volume": 900000,
+      "drift_after_reaction": -0.012,
+      "reaction": {
+        "gap_open_pct": 0.045,
+        "day_return_pct": 0.055,
+        "clv": 0.66,
+        "volume_mult": 2.4
+      }
+    }
+  },
+  "ZBLK": {
+    "profile": {
+      "symbol": "ZBLK",
+      "name": "Zeroblock Data Corp",
+      "cik": "0000914444",
+      "sector": "Information Technology",
+      "industry": "Software",
+      "market_cap": 5000000000,
+      "is_adr": false,
+      "ipo_date": "2015-11-19"
+    },
+    "bars": {
+      "base_price": 120.0,
+      "base_volume": 700000,
+      "drift_after_reaction": 0.002,
+      "reaction": {
+        "gap_open_pct": 0.05,
+        "day_return_pct": 0.07,
+        "clv": 0.8,
+        "volume_mult": 2.6
+      }
+    }
+  }
+}

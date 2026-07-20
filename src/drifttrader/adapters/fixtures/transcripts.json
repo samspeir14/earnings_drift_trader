@@ -1,0 +1,10 @@
+{
+  "ACME": {
+    "2026Q2": {
+      "call_datetime": "2026-07-14T21:00:00Z",
+      "available_at": "2026-07-15T01:30:00Z",
+      "prepared_text": "Thank you, operator. Good afternoon everyone. We delivered a strong second quarter with revenue of $512 million, up 14 percent year over year, and earnings per share of $1.32. Gross margin expanded 180 basis points to 34.6 percent on favorable mix and continued productivity gains. Orders grew 11 percent with a book-to-bill of 1.08. Based on the momentum we see, we are raising our full-year revenue guidance to a range of $2.02 to $2.06 billion, from our prior range of $1.95 to $2.00 billion, and raising full-year EPS guidance to $5.10 to $5.30. We expect free cash flow conversion of approximately 100 percent.",
+      "qa_text": "Analyst: Can you quantify the margin bridge for the second half? CFO: Yes — of the 180 basis points, roughly 100 came from mix, 50 from productivity, and 30 from pricing carryover. For the second half we expect price-cost to remain a 40 to 50 basis point tailwind. Analyst: Any change in demand cadence through the quarter? CEO: June was our strongest month, and July orders are tracking ahead of last year. We are not seeing the softness some peers have called out. Analyst: How should we think about the raise — conservatism or run-rate? CFO: The raise reflects booked orders and backlog conversion we already have visibility on, plus a modest contribution from the two product launches in Q3."
+    }
+  }
+}

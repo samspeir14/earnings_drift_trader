@@ -1,0 +1,395 @@
+{
+  "ACME": {
+    "2026Q2": [
+      {
+        "metric": "EPS",
+        "consensus": 1.1,
+        "num_analysts": 9,
+        "std_dev": 0.06,
+        "as_of": "2026-06-15T12:00:00Z"
+      },
+      {
+        "metric": "EPS",
+        "consensus": 1.15,
+        "num_analysts": 10,
+        "std_dev": 0.05,
+        "as_of": "2026-07-10T12:00:00Z"
+      },
+      {
+        "metric": "EPS",
+        "consensus": 1.32,
+        "num_analysts": 10,
+        "std_dev": 0.02,
+        "as_of": "2026-07-20T12:00:00Z"
+      },
+      {
+        "metric": "REVENUE",
+        "consensus": 495000000,
+        "num_analysts": 8,
+        "std_dev": 9000000,
+        "as_of": "2026-06-15T12:00:00Z"
+      },
+      {
+        "metric": "REVENUE",
+        "consensus": 498000000,
+        "num_analysts": 9,
+        "std_dev": 8000000,
+        "as_of": "2026-07-10T12:00:00Z"
+      },
+      {
+        "metric": "REVENUE",
+        "consensus": 512000000,
+        "num_analysts": 9,
+        "std_dev": 4000000,
+        "as_of": "2026-07-20T12:00:00Z"
+      }
+    ],
+    "2026FY": [
+      {
+        "metric": "REVENUE",
+        "consensus": 2000000000,
+        "num_analysts": 8,
+        "std_dev": 30000000,
+        "as_of": "2026-07-10T12:00:00Z"
+      },
+      {
+        "metric": "EPS",
+        "consensus": 5.05,
+        "num_analysts": 8,
+        "std_dev": 0.12,
+        "as_of": "2026-07-10T12:00:00Z"
+      }
+    ]
+  },
+  "BOLT": {
+    "2026Q2": [
+      {
+        "metric": "EPS",
+        "consensus": 0.5,
+        "num_analysts": 14,
+        "std_dev": 0.04,
+        "as_of": "2026-06-20T12:00:00Z"
+      },
+      {
+        "metric": "EPS",
+        "consensus": 0.52,
+        "num_analysts": 15,
+        "std_dev": 0.04,
+        "as_of": "2026-07-08T12:00:00Z"
+      },
+      {
+        "metric": "REVENUE",
+        "consensus": 224000000,
+        "num_analysts": 13,
+        "std_dev": 5000000,
+        "as_of": "2026-07-08T12:00:00Z"
+      }
+    ],
+    "2026FY": [
+      {
+        "metric": "REVENUE",
+        "consensus": 905000000,
+        "num_analysts": 12,
+        "std_dev": 15000000,
+        "as_of": "2026-07-08T12:00:00Z"
+      }
+    ]
+  },
+  "CRWN": {
+    "2026Q2": [
+      {
+        "metric": "EPS",
+        "consensus": 0.36,
+        "num_analysts": 6,
+        "std_dev": 0.03,
+        "as_of": "2026-07-01T12:00:00Z"
+      },
+      {
+        "metric": "REVENUE",
+        "consensus": 298000000,
+        "num_analysts": 6,
+        "std_dev": 6000000,
+        "as_of": "2026-07-01T12:00:00Z"
+      }
+    ],
+    "2026FY": [
+      {
+        "metric": "REVENUE",
+        "consensus": 1220000000,
+        "num_analysts": 6,
+        "std_dev": 20000000,
+        "as_of": "2026-07-01T12:00:00Z"
+      }
+    ]
+  },
+  "DELT": {
+    "2026Q2": [
+      {
+        "metric": "EPS",
+        "consensus": -0.05,
+        "num_analysts": 11,
+        "std_dev": 0.02,
+        "as_of": "2026-07-05T12:00:00Z"
+      },
+      {
+        "metric": "REVENUE",
+        "consensus": 95000000,
+        "num_analysts": 10,
+        "std_dev": 4000000,
+        "as_of": "2026-07-05T12:00:00Z"
+      }
+    ]
+  },
+  "EGGO": {
+    "2026Q2": [
+      {
+        "metric": "EPS",
+        "consensus": 0.02,
+        "num_analysts": 5,
+        "std_dev": 0.01,
+        "as_of": "2026-07-06T12:00:00Z"
+      },
+      {
+        "metric": "REVENUE",
+        "consensus": 58500000,
+        "num_analysts": 5,
+        "std_dev": 1500000,
+        "as_of": "2026-07-06T12:00:00Z"
+      }
+    ],
+    "2026FY": [
+      {
+        "metric": "REVENUE",
+        "consensus": 248000000,
+        "num_analysts": 4,
+        "std_dev": 5000000,
+        "as_of": "2026-07-06T12:00:00Z"
+      }
+    ]
+  },
+  "MEGA": {
+    "2026Q2": [
+      {
+        "metric": "EPS",
+        "consensus": 2.95,
+        "num_analysts": 32,
+        "std_dev": 0.08,
+        "as_of": "2026-07-09T12:00:00Z"
+      },
+      {
+        "metric": "REVENUE",
+        "consensus": 21100000000,
+        "num_analysts": 30,
+        "std_dev": 250000000,
+        "as_of": "2026-07-09T12:00:00Z"
+      }
+    ]
+  },
+  "FLUX": {
+    "2026Q2": [
+      {
+        "metric": "EPS",
+        "consensus": 0.95,
+        "num_analysts": 10,
+        "std_dev": 0.05,
+        "as_of": "2026-07-07T12:00:00Z"
+      },
+      {
+        "metric": "REVENUE",
+        "consensus": 436000000,
+        "num_analysts": 10,
+        "std_dev": 8000000,
+        "as_of": "2026-07-07T12:00:00Z"
+      }
+    ],
+    "2026FY": [
+      {
+        "metric": "REVENUE",
+        "consensus": 1500000000,
+        "num_analysts": 10,
+        "std_dev": 25000000,
+        "as_of": "2026-07-07T12:00:00Z"
+      }
+    ]
+  },
+  "GYRO": {
+    "2026Q2": [
+      {
+        "metric": "EPS",
+        "consensus": 0.84,
+        "num_analysts": 9,
+        "std_dev": 0.04,
+        "as_of": "2026-07-08T12:00:00Z"
+      },
+      {
+        "metric": "REVENUE",
+        "consensus": 301000000,
+        "num_analysts": 9,
+        "std_dev": 6000000,
+        "as_of": "2026-07-08T12:00:00Z"
+      }
+    ],
+    "2026FY": [
+      {
+        "metric": "REVENUE",
+        "consensus": 1150000000,
+        "num_analysts": 9,
+        "std_dev": 22000000,
+        "as_of": "2026-07-08T12:00:00Z"
+      }
+    ]
+  },
+  "HALO": {
+    "2026Q2": [
+      {
+        "metric": "EPS",
+        "consensus": 0.42,
+        "num_analysts": 7,
+        "std_dev": 0.03,
+        "as_of": "2026-07-09T12:00:00Z"
+      },
+      {
+        "metric": "REVENUE",
+        "consensus": 198000000,
+        "num_analysts": 7,
+        "std_dev": 4000000,
+        "as_of": "2026-07-09T12:00:00Z"
+      }
+    ]
+  },
+  "JUNO": {
+    "2026Q2": [
+      {
+        "metric": "EPS",
+        "consensus": 0.19,
+        "num_analysts": 4,
+        "std_dev": 0.02,
+        "as_of": "2026-07-05T12:00:00Z"
+      },
+      {
+        "metric": "REVENUE",
+        "consensus": 123000000,
+        "num_analysts": 4,
+        "std_dev": 3000000,
+        "as_of": "2026-07-05T12:00:00Z"
+      }
+    ],
+    "2026FY": [
+      {
+        "metric": "REVENUE",
+        "consensus": 505000000,
+        "num_analysts": 4,
+        "std_dev": 9000000,
+        "as_of": "2026-07-05T12:00:00Z"
+      }
+    ]
+  },
+  "KAPT": {
+    "2026Q2": [
+      {
+        "metric": "EPS",
+        "consensus": 0.3,
+        "num_analysts": 7,
+        "std_dev": 0.02,
+        "as_of": "2026-07-08T12:00:00Z"
+      },
+      {
+        "metric": "REVENUE",
+        "consensus": 88500000,
+        "num_analysts": 7,
+        "std_dev": 2000000,
+        "as_of": "2026-07-08T12:00:00Z"
+      }
+    ],
+    "2026FY": [
+      {
+        "metric": "REVENUE",
+        "consensus": 378000000,
+        "num_analysts": 6,
+        "std_dev": 7560000.0,
+        "as_of": "2026-07-08T12:00:00Z"
+      }
+    ]
+  },
+  "TRIP": {
+    "2026Q2": [
+      {
+        "metric": "EPS",
+        "consensus": 0.46,
+        "num_analysts": 7,
+        "std_dev": 0.03,
+        "as_of": "2026-07-08T12:00:00Z"
+      },
+      {
+        "metric": "REVENUE",
+        "consensus": 146000000,
+        "num_analysts": 7,
+        "std_dev": 3000000,
+        "as_of": "2026-07-08T12:00:00Z"
+      }
+    ],
+    "2026FY": [
+      {
+        "metric": "REVENUE",
+        "consensus": 615000000,
+        "num_analysts": 6,
+        "std_dev": 12300000.0,
+        "as_of": "2026-07-08T12:00:00Z"
+      }
+    ]
+  },
+  "DIPR": {
+    "2026Q2": [
+      {
+        "metric": "EPS",
+        "consensus": 0.26,
+        "num_analysts": 7,
+        "std_dev": 0.02,
+        "as_of": "2026-07-08T12:00:00Z"
+      },
+      {
+        "metric": "REVENUE",
+        "consensus": 86000000,
+        "num_analysts": 7,
+        "std_dev": 2000000,
+        "as_of": "2026-07-08T12:00:00Z"
+      }
+    ],
+    "2026FY": [
+      {
+        "metric": "REVENUE",
+        "consensus": 350000000,
+        "num_analysts": 6,
+        "std_dev": 7000000.0,
+        "as_of": "2026-07-08T12:00:00Z"
+      }
+    ]
+  },
+  "ZBLK": {
+    "2026Q2": [
+      {
+        "metric": "EPS",
+        "consensus": 0.85,
+        "num_analysts": 7,
+        "std_dev": 0.04,
+        "as_of": "2026-07-10T12:00:00Z"
+      },
+      {
+        "metric": "REVENUE",
+        "consensus": 400000000,
+        "num_analysts": 7,
+        "std_dev": 6000000,
+        "as_of": "2026-07-10T12:00:00Z"
+      }
+    ],
+    "2026FY": [
+      {
+        "metric": "REVENUE",
+        "consensus": 1700000000,
+        "num_analysts": 6,
+        "std_dev": 34000000.0,
+        "as_of": "2026-07-10T12:00:00Z"
+      }
+    ]
+  }
+}

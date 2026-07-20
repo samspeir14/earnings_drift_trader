@@ -1,0 +1,20 @@
+# Phase 5 will add the scheduler service as the long-running entrypoint plus a
+# healthcheck endpoint. For now this runs one-off CLI commands, e.g.:
+#   docker compose -f docker/docker-compose.yml run --rm drifttrader sync-calendar --mock
+services:
+  drifttrader:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    env_file: ../.env
+    volumes:
+      - drifttrader-data:/data
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+volumes:
+  drifttrader-data:

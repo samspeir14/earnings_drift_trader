@@ -1,0 +1,157 @@
+[
+  {
+    "symbol": "ACME",
+    "announce_date": "2026-07-14",
+    "timing": "AMC",
+    "timing_confirmed": true,
+    "fiscal_period": "2026Q2",
+    "actual_eps": 1.32,
+    "actual_revenue": 512000000
+  },
+  {
+    "symbol": "BOLT",
+    "announce_date": "2026-07-15",
+    "timing": "BMO",
+    "timing_confirmed": true,
+    "fiscal_period": "2026Q2",
+    "actual_eps": 0.58,
+    "actual_revenue": 231000000
+  },
+  {
+    "symbol": "CRWN",
+    "announce_date": "2026-07-15",
+    "timing": "AMC",
+    "timing_confirmed": true,
+    "fiscal_period": "2026Q2",
+    "actual_eps": 0.41,
+    "actual_revenue": 305000000
+  },
+  {
+    "symbol": "DELT",
+    "announce_date": "2026-07-16",
+    "timing": "BMO",
+    "timing_confirmed": true,
+    "fiscal_period": "2026Q2",
+    "actual_eps": -0.12,
+    "actual_revenue": 88000000
+  },
+  {
+    "symbol": "EGGO",
+    "announce_date": "2026-07-17",
+    "timing": "AMC",
+    "timing_confirmed": true,
+    "fiscal_period": "2026Q2",
+    "actual_eps": 0.06,
+    "actual_revenue": 61000000
+  },
+  {
+    "symbol": "MEGA",
+    "announce_date": "2026-07-14",
+    "timing": "UNKNOWN",
+    "timing_confirmed": false,
+    "fiscal_period": "2026Q2",
+    "actual_eps": 3.1,
+    "actual_revenue": 21500000000
+  },
+  {
+    "symbol": "FLUX",
+    "announce_date": "2026-07-14",
+    "timing": "BMO",
+    "timing_confirmed": true,
+    "fiscal_period": "2026Q2",
+    "actual_eps": 1.05,
+    "actual_revenue": 448000000
+  },
+  {
+    "symbol": "GYRO",
+    "announce_date": "2026-07-15",
+    "timing": "AMC",
+    "timing_confirmed": true,
+    "fiscal_period": "2026Q2",
+    "actual_eps": 0.92,
+    "actual_revenue": 310000000
+  },
+  {
+    "symbol": "HALO",
+    "announce_date": "2026-07-16",
+    "timing": "AMC",
+    "timing_confirmed": true,
+    "fiscal_period": "2026Q2",
+    "actual_eps": 0.47,
+    "actual_revenue": 205000000
+  },
+  {
+    "symbol": "JUNO",
+    "announce_date": "2026-07-16",
+    "timing": "BMO",
+    "timing_confirmed": true,
+    "fiscal_period": "2026Q2",
+    "actual_eps": 0.22,
+    "actual_revenue": 128000000
+  },
+  {
+    "symbol": "KAPT",
+    "announce_date": "2026-07-14",
+    "timing": "BMO",
+    "timing_confirmed": true,
+    "fiscal_period": "2026Q2",
+    "actual_eps": 0.35,
+    "actual_revenue": 92000000
+  },
+  {
+    "symbol": "TRIP",
+    "announce_date": "2026-07-15",
+    "timing": "BMO",
+    "timing_confirmed": true,
+    "fiscal_period": "2026Q2",
+    "actual_eps": 0.52,
+    "actual_revenue": 150000000
+  },
+  {
+    "symbol": "DIPR",
+    "announce_date": "2026-07-15",
+    "timing": "AMC",
+    "timing_confirmed": true,
+    "fiscal_period": "2026Q2",
+    "actual_eps": 0.3,
+    "actual_revenue": 88000000
+  },
+  {
+    "symbol": "ZBLK",
+    "announce_date": "2026-07-22",
+    "timing": "AMC",
+    "timing_confirmed": true,
+    "fiscal_period": "2026Q2",
+    "actual_eps": 0.95,
+    "actual_revenue": 410000000
+  },
+  {
+    "symbol": "ACME",
+    "announce_date": "2026-10-13",
+    "timing": "AMC",
+    "timing_confirmed": true,
+    "fiscal_period": "2026Q3",
+    "actual_eps": null,
+    "actual_revenue": null
+  },
+  {
+    "symbol": "BOLT",
+    "announce_date": "2026-09-09",
+    "timing": "AMC",
+    "timing_confirmed": true,
+    "fiscal_period": "2026Q3",
+    "actual_eps": null,
+    "actual_revenue": null
+  },
+  {
+    "symbol": "GYRO",
+    "announce_date": "2026-09-15",
+    "timing": "AMC",
+    "timing_confirmed": true,
+    "fiscal_period": "2026Q3",
+    "actual_eps": null,
+    "actual_revenue": null,
+    "prior_announce_date": "2026-10-14",
+    "announced_from": "2026-08-01"
+  }
+]

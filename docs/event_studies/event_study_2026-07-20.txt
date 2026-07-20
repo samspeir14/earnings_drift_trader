@@ -1,0 +1,103 @@
+==============================================================================
+PRE-REGISTERED EVENT STUDY  |  config-B qualifying events  |  2022-01-03 -> 2026-07-17
+==============================================================================
+entry ref: T+1 open (same as sim). Returns are SPY-adjusted and NET of 0.30% round-trip costs (gross shown where labeled).
+horizons on SPY's bar calendar; past-cache-end horizons excluded; delisted
+names carry their last traded close (dropping them = survivorship bias).
+screened events: 82,457; with T+1 entry bar: 78,361 (4,096 excluded, no T+1 bar); qualifying: 3,208
+
+STANDARD (pre-registered, one run): ALIVE iff 40d mean (net) > +0.5% AND t >= 2. Anything less: DEAD.
+
+--- QUALIFYING (config-B pass): SPY-adjusted forward returns, net of 30 bps ---
+    5d            3,208  mean -0.727%  med -0.848%  t  -5.51  pos 44.2%  (gross mean -0.427%)
+   10d            3,206  mean -0.795%  med -1.049%  t  -4.74  pos 44.4%  (gross mean -0.495%)
+   20d            3,203  mean -0.652%  med -1.327%  t  -2.95  pos 45.4%  (gross mean -0.352%)
+   30d            3,202  mean -1.156%  med -2.076%  t  -4.30  pos 43.7%  (gross mean -0.856%)
+   40d            3,183  mean -1.293%  med -2.496%  t  -4.19  pos 42.8%  (gross mean -0.993%)
+   60d            3,023  mean -2.116%  med -3.371%  t  -5.32  pos 40.8%  (gross mean -1.816%)
+
+--- ALL SCREENED (baseline): SPY-adjusted forward returns, net of 30 bps ---
+    5d           78,322  mean -0.401%  med -0.981%  t  -5.38  pos 43.0%  (gross mean -0.101%)
+   10d           78,294  mean -0.436%  med -1.422%  t  -3.09  pos 42.2%  (gross mean -0.136%)
+   20d           78,230  mean -0.640%  med -2.073%  t  -5.26  pos 41.6%  (gross mean -0.340%)
+   30d           78,070  mean -0.877%  med -2.956%  t  -5.83  pos 40.4%  (gross mean -0.577%)
+   40d           77,763  mean -0.702%  med -3.462%  t  -4.49  pos 40.0%  (gross mean -0.402%)
+   60d           74,321  mean -1.450%  med -4.770%  t  -6.87  pos 39.2%  (gross mean -1.150%)
+
+--- Qualifying set by year (mean net SPY-adj; n and t at 40d) ---
+                   5d      10d      20d      30d      40d      60d  n(40d)  t(40d)
+  2022         +0.70%   +0.56%   +1.14%   +0.39%   +0.22%   +1.55%     643   +0.33
+  2023         -1.14%   -1.37%   -1.61%   -2.41%   -3.08%   -4.75%     769   -5.43
+  2024         -1.44%   -1.68%   -2.15%   -3.85%   -4.54%   -3.11%     734   -8.38
+  2025         -0.52%   -0.17%   +0.79%   +0.79%   +0.42%   -1.71%     706   +0.58
+  2026         -1.37%   -1.41%   -1.62%   +0.50%   +3.47%   -1.47%     331   +2.83
+
+--- Baseline (all screened) by year (mean net SPY-adj) ---
+                   5d      10d      20d      30d      40d      60d  n(40d)  t(40d)
+  2022         -0.11%   +0.05%   -0.63%   -1.55%   -0.80%   +0.04%  17,843   -3.92
+  2023         -0.51%   -0.92%   -1.07%   -0.67%   -1.45%   -4.03%  18,913   -4.62
+  2024         -0.64%   -0.79%   -1.79%   -2.97%   -3.60%   -3.11%  16,922  -13.98
+  2025         -0.15%   +0.10%   +1.54%   +1.84%   +3.53%   +2.29%  16,461   +6.96
+  2026         -0.78%   -0.73%   -1.67%   -1.00%   -1.32%   -4.17%   7,624   -3.19
+
+--- Qualifying set by cap bucket (mean net SPY-adj; n and t at 40d) ---
+                   5d      10d      20d      30d      40d      60d  n(40d)  t(40d)
+  1B-3B        -0.72%   -0.86%   -0.37%   -1.03%   -0.97%   -2.04%   1,165   -1.97
+  300M-1B      -1.05%   -1.14%   -0.55%   -1.01%   -1.06%   -1.41%     691   -1.25
+  3B-10B       -0.56%   -0.56%   -0.95%   -1.34%   -1.70%   -2.56%   1,327   -4.15
+
+--- Baseline (all screened) by cap bucket (mean net SPY-adj) ---
+                   5d      10d      20d      30d      40d      60d  n(40d)  t(40d)
+  1B-3B        -0.69%   -0.89%   -1.13%   -1.51%   -1.65%   -1.93%  16,777   -9.66
+  300M-1B      -0.77%   -0.94%   -1.08%   -1.47%   -1.27%   -2.29%  18,675   -5.20
+  3B-10B       -0.64%   -0.82%   -1.02%   -1.39%   -1.76%   -2.44%  15,231  -12.40
+  <300M        +0.40%   +0.84%   +0.67%   +0.86%   +1.80%   +0.91%  20,612   +3.55
+  >10B         -0.60%   -0.93%   -1.45%   -1.91%   -2.12%   -3.12%   6,379   -7.17
+  unknown      +1.60%   -3.26%   +2.76%   +3.24%   +0.99%   +3.08%      89   +0.16
+
+--- 40d net SPY-adjusted histogram, qualifying set ---
+         < -50%     6 #
+     -50%..-45%     6 #
+     -45%..-40%    15 ##
+     -40%..-35%    34 ####
+     -35%..-30%    47 #####
+     -30%..-25%    57 ######
+     -25%..-20%   147 ###############
+     -20%..-15%   242 #########################
+     -15%..-10%   313 ################################
+      -10%..-5%   483 ##################################################
+       -5%..+0%   472 #################################################
+       +0%..+5%   451 ###############################################
+      +5%..+10%   313 ################################
+     +10%..+15%   201 #####################
+     +15%..+20%   128 #############
+     +20%..+25%    86 #########
+     +25%..+30%    53 #####
+     +30%..+35%    37 ####
+     +35%..+40%    27 ###
+     +40%..+45%    21 ##
+     +45%..+50%    13 #
+        >= +50%    31 ###
+
+--- Selection check: sim-taken vs breaker/max-positions-excluded (40d net SPY-adj) ---
+  [B/tbill]
+  taken by sim       29  mean -9.706%  med -11.091%  t  -4.67  pos 20.7%
+  circuit_breaker  2,285  mean -1.810%  med -3.154%  t  -5.20  pos 39.9%
+  max_positions      81  mean -2.492%  med -5.377%  t  -1.50  pos 38.3%
+  regime_filter     782  mean +0.635%  med +0.678%  t  +0.90  pos 52.4%
+  chase_band          3  mean -0.061%  med -1.345%  t  -0.01  pos 33.3%
+  sector_cap          3  mean +2.784%  med -6.134%  t  +0.31  pos 33.3%
+  (2 entries not matchable to a screened event)
+  [B/spy]
+  taken by sim      107  mean -3.244%  med -4.023%  t  -2.10  pos 33.6%
+  circuit_breaker  1,633  mean -2.271%  med -3.485%  t  -5.79  pos 38.6%
+  max_positions     614  mean -0.745%  med -2.465%  t  -1.00  pos 43.8%
+  regime_filter     782  mean +0.635%  med +0.678%  t  +0.90  pos 52.4%
+  chase_band         11  mean -4.360%  med -5.279%  t  -0.62  pos 18.2%
+  sector_cap         36  mean -1.394%  med -3.966%  t  -0.72  pos 38.9%
+  (2 entries not matchable to a screened event)
+
+==============================================================================
+PRE-REGISTERED VERDICT: DEAD
+  40d qualifying, net of 30 bps: mean -1.293% (need > +0.5%), t -4.19 (need >= 2), n 3,183
+==============================================================================

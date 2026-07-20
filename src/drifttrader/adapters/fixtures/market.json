@@ -1,0 +1,35 @@
+{
+  "_comment": "Synthetic market data for offline backtests. SPY crashes 2026-07-21..23 and VIX spikes above 30 for 2026-07-22..29, creating the regime-filter blackout that must block ZBLK's 07-24 entry while leaving EGGO's 07-21 entry (staged on 07-20 data) unaffected.",
+  "tbill_annual_rate": 0.045,
+  "SPY": {
+    "start": "2025-01-02",
+    "base_price": 480.0,
+    "base_volume": 70000000,
+    "daily_drift": 0.0004,
+    "noise": 0.005,
+    "shocks": [
+      {
+        "from": "2026-07-21",
+        "to": "2026-07-23",
+        "daily_return": -0.045
+      },
+      {
+        "from": "2026-07-30",
+        "to": "2026-08-06",
+        "daily_return": 0.02
+      }
+    ]
+  },
+  "^VIX": {
+    "start": "2025-01-02",
+    "base_level": 16.0,
+    "noise": 0.04,
+    "overrides": [
+      {
+        "from": "2026-07-22",
+        "to": "2026-07-29",
+        "level": 34.0
+      }
+    ]
+  }
+}

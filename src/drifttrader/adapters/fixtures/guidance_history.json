@@ -1,0 +1,17 @@
+{
+  "_comment": "Historical guidance rows seeded into the guidance table for offline runs. raise_pct per row = midpoint/prior_midpoint - 1. In production this history accumulates organically from parsed press releases. BOLT is the serial sandbagger: five routine ~2% raises, so its current +2.0% raise has raise_z ~= 0. ACME's history of ~1% raises makes its current +3.3% raise an outsized positive.",
+  "ACME": [
+    {"guided_period": "2025FY", "metric": "REVENUE", "midpoint": 1809000000, "prior_midpoint": 1800000000, "as_of": "2025-07-15T20:30:00Z"},
+    {"guided_period": "2025FY", "metric": "REVENUE", "midpoint": 1836000000, "prior_midpoint": 1809000000, "as_of": "2025-10-14T20:30:00Z"},
+    {"guided_period": "2024FY", "metric": "REVENUE", "midpoint": 1712000000, "prior_midpoint": 1698500000, "as_of": "2024-07-16T20:30:00Z"},
+    {"guided_period": "2024FY", "metric": "REVENUE", "midpoint": 1736000000, "prior_midpoint": 1712000000, "as_of": "2024-10-15T20:30:00Z"},
+    {"guided_period": "2023FY", "metric": "REVENUE", "midpoint": 1616000000, "prior_midpoint": 1603000000, "as_of": "2023-10-17T20:30:00Z"}
+  ],
+  "BOLT": [
+    {"guided_period": "2025FY", "metric": "REVENUE", "midpoint": 816800000, "prior_midpoint": 800000000, "as_of": "2025-04-15T10:45:00Z"},
+    {"guided_period": "2025FY", "metric": "REVENUE", "midpoint": 832300000, "prior_midpoint": 816800000, "as_of": "2025-07-15T10:45:00Z"},
+    {"guided_period": "2025FY", "metric": "REVENUE", "midpoint": 848900000, "prior_midpoint": 832300000, "as_of": "2025-10-14T10:45:00Z"},
+    {"guided_period": "2024FY", "metric": "REVENUE", "midpoint": 765000000, "prior_midpoint": 748500000, "as_of": "2024-07-16T10:45:00Z"},
+    {"guided_period": "2024FY", "metric": "REVENUE", "midpoint": 778800000, "prior_midpoint": 765000000, "as_of": "2024-10-15T10:45:00Z"}
+  ]
+}

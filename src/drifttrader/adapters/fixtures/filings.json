@@ -1,0 +1,18 @@
+{
+  "ACME": [
+    {
+      "form_type": "10-Q",
+      "filed_date": "2026-05-08",
+      "accession_no": "0000901111-26-000021",
+      "risk_factors": "Our business is subject to risks arising from macroeconomic conditions, including changes in industrial capital spending. We depend on a limited number of suppliers for certain precision components. Fluctuations in raw material costs, particularly steel and copper, may adversely affect margins. We face competition from larger manufacturers with greater resources.",
+      "mda": "Revenue for the first quarter increased 9 percent driven by volume growth in our automation segment. Gross margin improved 120 basis points. Operating cash flow was $48 million. We continue to invest in capacity expansion at our Ohio facility, which we expect to complete in the fourth quarter."
+    },
+    {
+      "form_type": "10-Q",
+      "filed_date": "2026-08-07",
+      "accession_no": "0000901111-26-000034",
+      "risk_factors": "Our business is subject to risks arising from macroeconomic conditions, including changes in industrial capital spending. We depend on a limited number of suppliers for certain precision components. Fluctuations in raw material costs, particularly steel and copper, may adversely affect margins. We face competition from larger manufacturers with greater resources. We are subject to an ongoing customs inquiry regarding the classification of certain imported components, the outcome of which is uncertain.",
+      "mda": "Revenue for the second quarter increased 14 percent driven by volume growth in our automation segment and favorable pricing. Gross margin improved 180 basis points. Operating cash flow was $61 million. The Ohio capacity expansion remains on schedule for completion in the fourth quarter."
+    }
+  ]
+}

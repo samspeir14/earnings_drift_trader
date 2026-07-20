@@ -1,0 +1,380 @@
+==============================================================================
+DriftTrader PHASE 3 GATE REPORT  |  real data  |  2022-01-03 -> 2026-07-17
+==============================================================================
+--- Provenance ---
+  vendor:        Financial Modeling Prep, Premium tier, /stable API
+  cache:         data/fmp_cache.sqlite (built 2026-07-17, finished 2026-07-17, 44578 API calls, sha256[:16] b583b7fc48432847)
+  cache rows:    266,961 events | 7,011,682 bars | 6,346,156 mcap | 7,008,835 raw closes | 6,674 in-band symbols
+  audit:         docs/audit_runs/fmp_audit_premium_2026-07-17T195249.txt (sha256[:16] e26febe3fcf0bfa2)
+  verdict history:
+    2026-07-17  free-tier audit: recent window clean, deep history unreachable -> AMBIGUOUS
+    2026-07-17  Premium audit: EPS consensus frozen PASS (6.3% cent-level exact); revenue consensus FAIL (FB Q2'18 decisive pin below actual, dollar-exact matches, 2-8%/yr full-precision matches 2019-2021); survivorship FAIL pre-2022 (delisted-list cliff, calendar wall, BBBY symbol reuse)
+    2026-07-17  user decision: WRDS lane dead (institutional pricing); scope approved 2022-01 -> present on the clean FMP window; no new data purchases
+  gating:        EPS-only (screen.require_revenue_beat=False) per the pre-agreed revenue-FAIL fallback; revenue surprise recorded lower-confidence, never gates
+
+--- Sample size (config B, T-bill idle) ---
+  events screened:            82,457
+  qualifying (pass B screen): 3,210 (3.89%)
+  trades taken:               29 (29 closed)
+  mid-hold delistings:        0 (0.0% of trades) — the sensitivity
+  table below carries this denominator
+  events lacking a BMO/AMC stamp in the cache: 4,600 — these ran the
+  spec's assumed-AMC rule; misclassified BMO events measure the reaction one
+  day late and mostly fail the screen (lost candidates, not false entries)
+
+--- Config A point-in-time reconstruction on this cache ---
+  guidance coverage: 0/82457 events (0.0%)
+  reconstructable:     EPS surprise (frozen earnings-row consensus), price
+                       confirmation (bars), point-in-time market cap,
+                       unadjusted $5 price gate, BMO/AMC where stamped
+  NOT reconstructable: guidance_delta and raise_z (FMP has no as-of estimate
+                       vintages and no press-release archive -> the guidance
+                       gate can never pass), SUE (no estimate dispersion;
+                       ranking used the eps_surprise_pct fallback), calendar
+                       vintages (announce-date moves not replayable),
+                       UNKNOWN->press-release timing resolution
+  consequence: config A took 0 trades — every event fails
+  the guidance gate as unresolved, so A degenerates on this source. Config B
+  (surprise + price, no guidance) is the only meaningful configuration and
+  carries the gate, exactly as anticipated by the audit fallback.
+
+==============================================================================
+DriftTrader backtest report  |  window 2022-01-03 -> 2026-07-17  |  capital 10,000  |  costs 5+10 bps/side
+==============================================================================
+
+--- Config A (full screen), idle cash: tbill ---
+  total return      20.69%
+  CAGR              4.24%
+  Sharpe (ann.)     -1.75
+  max drawdown      0.00%
+  hit rate            n/a (0 closed trades)
+  avg win / loss      n/a /   n/a
+  exposure          0.0%
+  turnover          0.00x period (0.00x ann.)
+  per-trade table:
+  SYMBOL ENTRY      EXIT        DAYS   ENTRY$    EXIT$     RET        REASON
+  by cap bucket:
+  by year:
+  drift decay (avg cum. return by holding day):
+  (no trades)
+  skipped/blocked entries:
+  none
+
+--- Config A (full screen), idle cash: spy ---
+  total return      55.59%
+  CAGR              10.24%
+  Sharpe (ann.)     0.39
+  max drawdown      -25.36%
+  hit rate            n/a (0 closed trades)
+  avg win / loss      n/a /   n/a
+  exposure          0.0%
+  turnover          0.00x period (0.00x ann.)
+  SPY-parking realized P&L  +0.00
+  per-trade table:
+  SYMBOL ENTRY      EXIT        DAYS   ENTRY$    EXIT$     RET        REASON
+  by cap bucket:
+  by year:
+  drift decay (avg cum. return by holding day):
+  (no trades)
+  skipped/blocked entries:
+  none
+
+--- Config B (surprise+price only (no guidance)), idle cash: tbill ---
+  total return      -14.14%
+  CAGR              -3.31%
+  Sharpe (ann.)     -1.36
+  max drawdown      -18.39%
+  hit rate          6.90% (29 closed trades)
+  avg win / loss    6.70% / -12.24%
+  exposure          7.1%
+  turnover          2.93x period (0.65x ann.)
+  per-trade table:
+  SYMBOL ENTRY      EXIT        DAYS   ENTRY$    EXIT$     RET        REASON
+  RGP    2022-01-07 2022-03-08    60    19.03    16.67  -12.4%      max_hold
+  FC     2022-01-10 2022-03-08    57    51.20    42.39  -17.2% trailing_stop
+  ACCD   2022-01-12 2022-01-14     2    24.77    20.56  -17.0% trailing_stop
+  KBH    2022-01-14 2022-01-21     7    49.27    41.68  -15.4% trailing_stop
+  ATKR   2022-02-01 2022-02-24    23   109.42    96.36  -11.9% trailing_stop
+  CBT    2022-02-02 2022-04-04    61    62.30    67.94    9.0%      max_hold
+  SANM   2022-02-02 2022-04-04    61    39.25    40.96    4.3%      max_hold
+  CSWC   2022-02-02 2022-04-04    61    26.22    24.04   -8.3%      max_hold
+  SMCI   2022-02-03 2022-04-04    60     4.35     3.76  -13.4%      max_hold
+  MOD    2022-02-04 2022-03-02    26    10.68     9.41  -11.9% trailing_stop
+  GHL    2022-02-04 2022-03-08    32    18.36    16.66   -9.2% trailing_stop
+  IRMD   2022-02-07 2022-04-01    53    48.18    44.66   -7.3% trailing_stop
+  LQDA   2023-03-17 2023-05-02    46     7.39     6.68   -9.6%  pre_earnings
+  ASO    2023-03-17 2023-05-16    60    64.28    58.05   -9.7%      max_hold
+  PD     2023-03-17 2023-05-03    47    32.00    29.04   -9.3% trailing_stop
+  DBI    2023-03-17 2023-05-04    48     9.16     7.72  -15.8% trailing_stop
+  WAL    2023-04-20 2023-05-03    13    39.66    30.95  -22.0% trailing_stop
+  RLI    2023-04-21 2023-06-01    41    73.39    61.98  -15.6% trailing_stop
+  IRDM   2023-04-21 2023-06-20    60    65.29    60.05   -8.0%      max_hold
+  IVZ    2025-01-29 2025-03-05    35    19.37    16.10  -16.9% trailing_stop
+  SANM   2025-01-29 2025-03-04    34    81.71    75.08   -8.1% trailing_stop
+  CR     2025-01-29 2025-03-31    61   175.59   149.07  -15.1%      max_hold
+  SIRI   2025-01-31 2025-03-12    40    23.30    22.88   -1.8% trailing_stop
+  ABG    2025-01-31 2025-03-05    33   305.04   255.39  -16.3% trailing_stop
+  OSK    2025-01-31 2025-03-04    32   114.49    95.55  -16.5% trailing_stop
+  ALGM   2025-01-31 2025-02-26    26    24.45    23.66   -3.2% trailing_stop
+  THG    2025-02-06 2025-04-07    60   162.25   153.32   -5.5%      max_hold
+  NOV    2025-02-06 2025-03-14    36    16.51    14.08  -14.7% trailing_stop
+  AMSC   2025-02-07 2025-02-24    17    31.52    25.70  -18.5% trailing_stop
+  by cap bucket:
+  1B-3B      trades=  4  avg ret=-8.82%  hit=25%
+  300M-1B    trades=  9  avg ret=-12.24%  hit=0%
+  3B-10B     trades= 16  avg ret=-10.74%  hit=6%
+  by year:
+  2022       trades= 12  avg ret=-9.22%  hit=17%
+  2023       trades=  7  avg ret=-12.84%  hit=0%
+  2025       trades= 10  avg ret=-11.67%  hit=0%
+  drift decay (avg cum. return by holding day):
+  d01 -0.92%  d02 -1.72%  d03 -1.44%  d04 -2.34%  d05 -1.10%
+  d06 -1.45%  d07 -1.02%  d08 -1.37%  d09 -2.46%  d10 -2.15%
+  d11 -1.04%  d12 -1.14%  d13 -1.86%  d14 -2.55%  d15 -2.93%
+  d16 -3.18%  d17 -3.81%  d18 -3.61%  d19 -3.74%  d20 -3.88%
+  d21 -4.30%  d22 -3.26%  d23 -4.32%  d24 -5.16%  d25 -3.82%
+  d26 -3.16%  d27 -4.81%  d28 -4.14%  d29 -3.43%  d30 -3.92%
+  d31 -4.26%  d32 -3.31%  d33 -2.57%  d34 -2.14%  d35 -2.10%
+  d36 -3.50%  d37 -3.58%  d38 -3.44%  d39 -3.88%  d40 -4.33%
+  d41 -4.54%  d42 -2.11%
+  skipped/blocked entries:
+  chase_band          3  (HTH@2023-04-24, FLG@2025-01-31, MWA@2025-02-06)
+  circuit_breaker    2312  (OXM@2022-03-25, DOOO@2022-03-28, ASO@2022-03-30, LW@2022-04-08, CXM@2022-04-08, CMP@2022-12-01)
+  max_positions      81  (SKX@2022-02-07, BYD@2022-02-07, HOG@2022-02-09, TDC@2022-02-09, THC@2022-02-09, SSD@2022-02-09)
+  regime_filter      782  (INDB@2022-01-24, GATX@2022-01-26, DSKE@2022-01-26, CFR@2022-01-28, MITK@2022-01-31, CLFD@2022-01-31)
+  sector_cap          3  (ATI@2022-02-03, CCS@2025-01-31, CRUS@2025-02-06)
+
+--- Config B (surprise+price only (no guidance)), idle cash: spy ---
+  total return      1.02%
+  CAGR              0.23%
+  Sharpe (ann.)     -0.13
+  max drawdown      -27.85%
+  hit rate          37.61% (109 closed trades)
+  avg win / loss    9.55% / -9.53%
+  exposure          31.7%
+  turnover          11.52x period (2.54x ann.)
+  SPY-parking realized P&L  +2749.60
+  per-trade table:
+  SYMBOL ENTRY      EXIT        DAYS   ENTRY$    EXIT$     RET        REASON
+  RGP    2022-01-07 2022-03-08    60    19.03    16.67  -12.4%      max_hold
+  FC     2022-01-10 2022-03-08    57    51.20    42.39  -17.2% trailing_stop
+  ACCD   2022-01-12 2022-01-14     2    24.77    20.56  -17.0% trailing_stop
+  KBH    2022-01-14 2022-01-21     7    49.27    41.68  -15.4% trailing_stop
+  ASO    2022-03-30 2022-05-11    42    39.57    36.38   -8.1% trailing_stop
+  PNFP   2023-07-20 2023-09-18    60    70.06    66.78   -4.7%      max_hold
+  KNSA   2023-07-26 2023-08-14    19    19.51    16.97  -13.0% trailing_stop
+  LOGI   2023-07-26 2023-09-25    61    71.12    68.15   -4.2%      max_hold
+  SSD    2023-07-26 2023-09-25    61   159.34   145.78   -8.5%      max_hold
+  ZWS    2023-07-26 2023-09-25    61    29.57    27.45   -7.2%      max_hold
+  VICR   2023-07-27 2023-08-03     7    95.38    77.66  -18.6% trailing_stop
+  ATRC   2023-07-27 2023-08-18    22    57.91    47.56  -17.9% trailing_stop
+  USNA   2023-07-27 2023-09-25    60    68.10    59.50  -12.6%      max_hold
+  PACW   2023-07-27 2023-08-16    20     9.71     7.96  -18.1% trailing_stop
+  CLF    2024-01-31 2024-04-01    61    20.11    22.92   14.0%      max_hold
+  CR     2024-01-31 2024-04-01    61   122.94   135.25   10.0%      max_hold
+  NXT    2024-02-02 2024-04-02    60    55.90    53.62   -4.1%      max_hold
+  CCS    2024-02-02 2024-04-02    60    91.65    92.31    0.7%      max_hold
+  WNC    2024-02-02 2024-04-02    60    26.34    28.78    9.3%      max_hold
+  UGI    2024-02-02 2024-04-02    60    24.72    23.71   -4.1%      max_hold
+  DLX    2024-02-02 2024-04-02    60    20.04    19.98   -0.3%      max_hold
+  ALGM   2024-02-02 2024-03-18    45    29.46    27.72   -5.9% trailing_stop
+  SR     2024-02-02 2024-04-02    60    58.58    60.57    3.4%      max_hold
+  DGII   2024-02-02 2024-04-02    60    27.72    30.95   11.7%      max_hold
+  CDLX   2024-03-18 2024-03-27     9   145.22   135.30   -6.8% trailing_stop
+  SNX    2024-03-27 2024-05-28    62   114.01   130.54   14.5%      max_hold
+  REX    2024-04-01 2024-05-20    49    29.52    28.26   -4.3%  pre_earnings
+  SLP    2024-04-05 2024-06-04    60    46.23    45.76   -1.0%      max_hold
+  AGX    2024-04-15 2024-06-04    50    60.16    70.50   17.2%  pre_earnings
+  HSTM   2024-04-24 2024-06-24    61    26.40    27.77    5.2%      max_hold
+  R      2024-04-24 2024-06-24    61   122.48   123.55    0.9%      max_hold
+  CADE   2024-04-24 2024-06-24    61    29.21    27.64   -5.4%      max_hold
+  RRC    2024-04-25 2024-06-24    60    37.83    33.68  -11.0%      max_hold
+  TRMK   2024-04-25 2024-06-24    60    29.94    28.69   -4.2%      max_hold
+  TDW    2024-05-06 2024-06-26    51   108.11    92.10  -14.8% trailing_stop
+  DESP   2024-05-20 2024-06-27    38    14.95    12.86  -14.0% trailing_stop
+  STEP   2024-05-28 2024-07-29    62    42.07    49.38   17.4%      max_hold
+  GWRE   2024-06-06 2024-08-05    60   128.82   135.13    4.9%      max_hold
+  REVG   2024-06-06 2024-08-05    60    28.07    24.85  -11.5%      max_hold
+  SGH    2024-07-11 2024-07-19     8    29.39    24.52  -16.6% trailing_stop
+  FBK    2024-07-17 2024-09-16    61    45.16    46.66    3.3%      max_hold
+  AEHR   2024-07-18 2024-07-25     7    20.81    16.85  -19.0% trailing_stop
+  KNSA   2024-07-24 2024-09-23    61    26.04    25.78   -1.0%      max_hold
+  PLOW   2024-07-31 2024-09-30    61    30.87    27.40  -11.2%      max_hold
+  CNO    2024-07-31 2024-09-30    61    34.33    34.14   -0.6%      max_hold
+  HSII   2024-07-31 2024-09-30    61    41.05    37.54   -8.5%      max_hold
+  CVLT   2024-07-31 2024-09-30    61   153.79   151.14   -1.7%      max_hold
+  LGIH   2024-07-31 2024-08-08     8   119.23    98.53  -17.4% trailing_stop
+  MRCY   2024-11-07 2025-01-06    60    42.36    42.79    1.0%      max_hold
+  RVLV   2024-11-07 2025-01-06    60    33.06    34.01    2.9%      max_hold
+  VTOL   2024-11-07 2024-12-19    42    37.75    33.00  -12.6% trailing_stop
+  NAMS   2024-11-07 2024-11-21    14    21.99    20.19   -8.2% trailing_stop
+  KRNT   2024-11-07 2025-01-06    60    29.54    30.91    4.6%      max_hold
+  LUMN   2024-11-07 2024-11-18    11     8.81     8.49   -3.7% trailing_stop
+  RYAM   2024-11-07 2024-12-10    33     9.92     8.20  -17.4% trailing_stop
+  NOG    2024-11-07 2024-12-19    42    41.39    37.49   -9.4% trailing_stop
+  QLYS   2024-11-07 2025-01-06    60   157.24   142.66   -9.3%      max_hold
+  AIZ    2024-11-07 2025-01-06    60   207.61   210.32    1.3%      max_hold
+  NGVC   2024-11-25 2024-12-19    24    45.95    38.59  -16.0% trailing_stop
+  UGI    2024-11-25 2025-01-24    60    28.64    30.50    6.5%      max_hold
+  WFRD   2025-07-24 2025-09-22    60    58.01    62.94    8.5%      max_hold
+  PEGA   2025-07-24 2025-08-11    18    58.56    50.92  -13.0% trailing_stop
+  ORRF   2025-07-24 2025-09-22    60    36.82    35.36   -4.0%      max_hold
+  FSV    2025-07-25 2025-09-23    60   196.64   197.85    0.6%      max_hold
+  FCN    2025-07-25 2025-09-23    60   174.49   159.98   -8.3%      max_hold
+  BELFB  2025-07-28 2025-09-26    60   120.47   142.43   18.2%      max_hold
+  GNTX   2025-07-28 2025-09-26    60    27.41    28.36    3.5%      max_hold
+  COLB   2025-07-28 2025-09-26    60    24.90    25.87    3.9%      max_hold
+  MTX    2025-07-28 2025-09-26    60    65.16    60.81   -6.7%      max_hold
+  FFBC   2025-07-28 2025-09-26    60    24.99    25.95    3.9%      max_hold
+  ARCO   2025-08-14 2025-10-13    60     7.62     6.86  -10.0%      max_hold
+  THO    2025-09-25 2025-11-24    60   106.73   100.39   -5.9%      max_hold
+  AIR    2025-09-25 2025-11-24    60    80.24    77.93   -2.9%      max_hold
+  CAG    2025-10-02 2025-12-01    60    19.12    17.77   -7.0%      max_hold
+  ACI    2025-10-15 2025-12-15    61    19.24    17.36   -9.7%      max_hold
+  TFIN   2025-10-17 2025-11-18    32    51.67    49.88   -3.5% trailing_stop
+  FNB    2025-10-20 2025-12-19    60    15.39    17.60   14.4%      max_hold
+  CLF    2025-10-21 2025-10-23     2    15.50    12.83  -17.2% trailing_stop
+  PEGA   2025-10-23 2025-11-18    26    65.16    54.06  -17.0% trailing_stop
+  WGO    2025-10-23 2025-11-12    20    39.48    34.93  -11.5% trailing_stop
+  VICR   2025-10-23 2025-12-22    60    84.49   106.60   26.2%      max_hold
+  KALU   2025-10-24 2025-12-23    60    92.23   116.08   25.9%      max_hold
+  LNN    2026-01-09 2026-03-10    60   126.67   127.15    0.4%      max_hold
+  AEHR   2026-01-12 2026-02-02    21    26.06    24.98   -4.1% trailing_stop
+  PKE    2026-01-15 2026-03-16    60    25.69    27.07    5.4%      max_hold
+  MCB    2026-01-22 2026-03-06    43    91.75    79.52  -13.3% trailing_stop
+  SFBS   2026-01-22 2026-03-12    49    87.53    71.47  -18.3% trailing_stop
+  ZION   2026-01-22 2026-03-11    48    61.82    55.05  -11.0% trailing_stop
+  ALK    2026-01-26 2026-02-24    29    50.71    50.55   -0.3% trailing_stop
+  AVT    2026-01-29 2026-03-30    60    60.84    60.38   -0.8%      max_hold
+  BEP    2026-02-02 2026-04-06    63    29.86    33.60   12.5%      max_hold
+  JBSS   2026-02-02 2026-04-06    63    80.83    81.86    1.3%      max_hold
+  ARLP   2026-02-03 2026-04-06    62    24.97    28.13   12.7%      max_hold
+  WGS    2026-02-24 2026-03-13    17    84.15    77.90   -7.4% trailing_stop
+  REPX   2026-03-06 2026-04-20    45    32.20    33.66    4.5% trailing_stop
+  AEHR   2026-04-09 2026-04-29    20    62.58    83.67   33.7% trailing_stop
+  WAFD   2026-04-20 2026-06-22    63    35.16    36.50    3.8%      max_hold
+  MLI    2026-04-22 2026-06-22    61    68.25    68.80    0.8%      max_hold
+  MCRI   2026-04-23 2026-06-22    60   113.48   129.96   14.5%      max_hold
+  RRC    2026-04-23 2026-06-18    56    43.12    36.52  -15.3% trailing_stop
+  ZWS    2026-04-23 2026-06-22    60    53.19    49.86   -6.3%      max_hold
+  HAFC   2026-04-23 2026-06-22    60    29.73    31.11    4.6%      max_hold
+  MOH    2026-04-24 2026-06-23    60   175.38   195.88   11.7%      max_hold
+  BANR   2026-04-24 2026-06-23    60    67.36    65.59   -2.6%      max_hold
+  CHDN   2026-04-24 2026-05-12    18    99.69    88.59  -11.1% trailing_stop
+  HRI    2026-04-29 2026-06-29    61   134.70   148.77   10.4%      max_hold
+  LQDA   2026-05-12 2026-07-13    62    53.88    76.42   41.8%      max_hold
+  MEI    2026-06-26 2026-07-06    10    17.28    15.43  -10.7% trailing_stop
+  APOG   2026-06-29 2026-07-06     7    47.83    40.59  -15.1% trailing_stop
+  MSM    2026-07-02 open           -   125.54     0.00     n/a             -
+  EPAC   2026-07-09 open           -    36.81     0.00     n/a             -
+  by cap bucket:
+  1B-3B      trades= 33  avg ret=-0.58%  hit=45%
+  300M-1B    trades= 25  avg ret=-5.88%  hit=28%
+  3B-10B     trades= 51  avg ret=-1.77%  hit=37%
+  by year:
+  2022       trades=  5  avg ret=-14.01%  hit=0%
+  2023       trades=  9  avg ret=-11.63%  hit=0%
+  2024       trades= 46  avg ret=-2.42%  hit=39%
+  2025       trades= 22  avg ret=-0.54%  hit=41%
+  2026       trades= 27  avg ret=+1.54%  hit=52%
+  drift decay (avg cum. return by holding day):
+  d01 -0.09%  d02 -0.45%  d03 -0.02%  d04 -0.73%  d05 -1.22%
+  d06 -0.35%  d07 -0.16%  d08 -0.27%  d09 -0.45%  d10 -0.21%
+  d11 -0.29%  d12 -0.27%  d13 -0.18%  d14 -0.24%  d15 -0.66%
+  d16 -0.66%  d17 -0.55%  d18 -0.32%  d19 -0.23%  d20 -0.34%
+  d21 -0.33%  d22 -0.49%  d23 +0.11%  d24 +0.31%  d25 +0.23%
+  d26 +0.14%  d27 +0.38%  d28 +0.29%  d29 -0.19%  d30 +0.33%
+  d31 +0.57%  d32 +0.93%  d33 +1.26%  d34 +1.71%  d35 +2.00%
+  d36 +2.24%  d37 +2.13%  d38 +2.42%  d39 +2.13%  d40 +2.72%
+  d41 +2.84%  d42 +1.96%  d43 +6.03%
+  skipped/blocked entries:
+  chase_band         12  (COOP@2023-07-27, LOB@2023-07-27, AZZ@2024-07-12, ARQT@2024-11-07, COUR@2025-07-28, UNFI@2025-10-01)
+  circuit_breaker    1635  (ATKR@2022-02-01, CBT@2022-02-02, SANM@2022-02-02, CSWC@2022-02-02, ATI@2022-02-03, SMCI@2022-02-03)
+  max_positions      634  (SKYW@2024-02-05, PFSI@2024-02-05, PIPR@2024-02-05, POST@2024-02-05, ORC@2024-02-05, CLFD@2024-02-05)
+  regime_filter      782  (INDB@2022-01-24, GATX@2022-01-26, DSKE@2022-01-26, CFR@2022-01-28, MITK@2022-01-31, CLFD@2022-01-31)
+  sector_cap         36  (LIVN@2023-07-27, R@2023-07-27, TDOC@2023-07-27, BPOP@2023-07-27, MLI@2024-04-24, CR@2024-04-24)
+
+--- Guidance coverage (config A candidates universe) ---
+  YEAR  BUCKET      EVENTS  COVERED   RATE
+  2022  1B-3B         3771        0     0%
+  2022  300M-1B       9300        0     0%
+  2022  3B-10B        3807        0     0%
+  2022  >10B          1885        0     0%
+  2022  unknown         20        0     0%
+  2023  1B-3B         3815        0     0%
+  2023  300M-1B      10660        0     0%
+  2023  3B-10B        3855        0     0%
+  2023  >10B          1887        0     0%
+  2023  unknown         76        0     0%
+  2024  1B-3B         3597        0     0%
+  2024  300M-1B       8517        0     0%
+  2024  3B-10B        3700        0     0%
+  2024  >10B          1864        0     0%
+  2024  unknown         21        0     0%
+  2025  1B-3B         3496        0     0%
+  2025  300M-1B       8123        0     0%
+  2025  3B-10B        3650        0     0%
+  2025  >10B          1829        0     0%
+  2025  unknown         17        0     0%
+  2026  1B-3B         1740        0     0%
+  2026  300M-1B       4032        0     0%
+  2026  3B-10B        1833        0     0%
+  2026  >10B           932        0     0%
+  2026  unknown         30        0     0%
+
+--- SPY buy-and-hold benchmark (same window, same costs) ---
+  total return      55.59%
+  CAGR              10.24%
+  Sharpe (ann.)     0.39
+  max drawdown      -25.36%
+
+--- Verdict ---
+  Strategy beats SPY on return AND Sharpe after costs: NO
+
+--- SPY benchmarks (same window, same entry costs) ---
+  SPY total-return (dividends reinvested):
+    total return   +65.38%
+    CAGR           +11.74%
+    Sharpe (ann.)  0.49
+    max drawdown   -24.50%
+  SPY price-return only:
+    total return   +55.59%
+    CAGR           +10.24%
+    Sharpe (ann.)  0.41
+    max drawdown   -25.36%
+  note: strategy P&L is price-return too (no dividend credit on
+  holdings) — comparing it to SPY total-return is the conservative,
+  user-mandated comparison.
+
+--- Delisting exit-price sensitivity (config B, T-bill idle) ---
+  ASSUMPTION: a holding with no bars for 3 sessions closes at
+  recovery x last traded close (base recovery = 100%).
+  SCENARIO                 CAGR    dCAGR  SHARPE  dSHRP    MAXDD    dMDD
+  last close (base)      -3.31%   +0.00%   -1.30  +0.00  -18.39%  +0.00%
+  50% haircut            -3.31%   +0.00%   -1.30  +0.00  -18.39%  +0.00%
+  zero recovery          -3.31%   +0.00%   -1.30  +0.00  -18.39%  +0.00%
+  denominator: 0 mid-hold delistings out of 29 trades (0.0%)
+    (none — recovery scenarios are identical by construction)
+
+--- VERDICT (strict standard for the short window) ---
+  standard: config B must beat SPY TOTAL-return on return AND Sharpe on BOTH
+  idle-cash variants, with margin (>= +5% window total return, >= +0.25 Sharpe). Marginal = FAIL.
+  SPY total-return benchmark: +65.38% total, Sharpe 0.49 (price-only: +55.59%)
+  B/tbill: -14.14% total (need >= +70.38%) FAIL; Sharpe -1.30 (need >= 0.74) FAIL
+  B/spy  : +1.02% total (need >= +70.38%) FAIL; Sharpe -0.11 (need >= 0.74) FAIL
+  closed trades: 29  — SAMPLE IS THIN (<100)
+  GATE: FAIL
+
+--- Proposed experiments (NOT run — listed per the no-tuning rule) ---
+  1. volume_ratio_min at 1.5x/2.5x: 2.0x is the spec value; the qualifying-
+     event count is sensitive to it and the right value is regime-dependent.
+  2. reaction_return_min at 2%/4%: the +3% cut plus the gap-fade veto may
+     double-count the same information on low-beta names.
+  3. trailing stop 15% vs 20% vs off: PEAD literature holds through noise;
+     the 15% stop may be harvesting losses inside normal small-cap vol.
+  4. restore the revenue gate on a trusted consensus source (IBES/Zacks) and
+     A/B it against EPS-only — the audit, not the strategy, forced EPS-only.
+  5. SUE with real dispersion from a source with as-of estimates, replacing
+     the eps_surprise_pct ranking fallback.
+  6. min_price gate on unadjusted closes pre-2024 reverse-splitters:
+     quantify how many entries the adjusted-basis distortion would have added.

@@ -1,0 +1,185 @@
+
+== 1. Endpoint / tier probe ========================================
+  earnings-calendar (window)       OK             4000 rows | fields: confirmed, date, epsActual, epsEstimated, fiscalPeriod, fiscalYear, lastUpdated, periodEnding, revenueActual, revenueEstimated
+  earnings (per-symbol history)    OK             60 rows | fields: confirmed, date, epsActual, epsEstimated, fiscalPeriod, fiscalYear, lastUpdated, periodEnding, revenueActual, revenueEstimated
+  analyst-estimates quarterly      OK             10 rows | fields: date, ebitAvg, ebitHigh, ebitLow, ebitdaAvg, ebitdaHigh, ebitdaLow, epsAvg, epsHigh, epsLow
+  analyst-estimates annual         OK             5 rows | fields: date, ebitAvg, ebitHigh, ebitLow, ebitdaAvg, ebitdaHigh, ebitdaLow, epsAvg, epsHigh, epsLow
+  delisted-companies               OK             10 rows | fields: companyName, delistedDate, exchange, ipoDate, symbol
+  historical-price-eod full        OK             39 rows | fields: change, changePercent, close, date, high, low, open, symbol, volume, vwap
+  press-releases                   OK             5 rows | fields: image, publishedDate, publisher, site, symbol, text, title, url
+  earning-call-transcript          LOCKED         Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financial
+  v3 earnings-surprises (legacy)   LOCKED         {"Error Message": "Legacy Endpoint : Due to Legacy endpoints being no longer supported - This endpoint is only available for legacy users who have valid subscri
+
+== 2. Frozen-consensus audit (earnings history) ====================
+  symbols: AAPL, TSLA, AMZN, MSFT, NVDA, GOOGL, META, NFLX   window: 2015-01-01 ->
+  AAPL   46 reported events since 2015-01-01
+  TSLA   46 reported events since 2015-01-01
+  AMZN   46 reported events since 2015-01-01
+  MSFT   46 reported events since 2015-01-01
+  NVDA   46 reported events since 2015-01-01
+  GOOGL  46 reported events since 2015-01-01
+  META   46 reported events since 2015-01-01
+  NFLX   47 reported events since 2015-01-01
+
+  RED-FLAG METRICS (see script docstring for thresholds):
+    epsEstimated == epsActual exactly:      23/369 = 6.2%
+    revenueEstimated == revenueActual:      2/369 = 0.5%
+    epsEstimated missing:                   3/369 = 0.8%
+    revenueEstimated missing:               29/369 = 7.9%
+    row lastUpdated > report + 3 days:      368/369 = 99.7%
+    row lastUpdated > report + 90 days:     349/369 = 94.6%
+  events by year: {'2015': 32, '2016': 32, '2017': 32, '2018': 32, '2019': 32, '2020': 32, '2021': 32, '2022': 32, '2023': 32, '2024': 32, '2025': 32, '2026': 17}
+
+  Spot-check these against contemporaneous press consensus by hand:
+    AAPL   2026-04-30  epsEst=1.95 epsAct=2.01  revEst=109457600000 revAct=111184000000  lastUpdated=2026-07-18
+    AAPL   2026-01-29  epsEst=2.67 epsAct=2.85  revEst=138391000000 revAct=143756000000  lastUpdated=2026-06-04
+    AAPL   2025-10-30  epsEst=1.73 epsAct=1.85  revEst=102227100000 revAct=102466000000  lastUpdated=2026-06-04
+    AAPL   2025-07-31  epsEst=1.44 epsAct=1.57  revEst=89562740000 revAct=94036000000  lastUpdated=2026-06-04
+    AAPL   2025-05-01  epsEst=1.63 epsAct=1.65  revEst=94542180000 revAct=95359000000  lastUpdated=2026-06-04
+    AAPL   2025-01-30  epsEst=2.36 epsAct=2.4  revEst=124257400000 revAct=124300000000  lastUpdated=2026-06-04
+
+== 2b. Pinned spot-checks vs contemporaneous consensus =============
+  --- AMZN Q1'15  (AMZN 2015-04-23)
+      FMP row: date=2015-04-23 epsEst=-0.00981 epsAct=-0.01 revEst=22717000000 revAct=22717000000 lastUpdated=2025-04-25
+      EPS: basis x0.08333; ref consensus in FMP basis = -0.0108; estimate -0.00981 -> near ACTUAL (backfill?) (t=-0.23)
+      REV: ref consensus in FMP basis = 22.39B; estimate 22.72B -> == ACTUAL (backfill) (t=-0.00)
+  --- MSFT FY17Q1 (adj basis)  (MSFT 2016-10-20)
+      FMP row: date=2016-10-20 epsEst=0.68 epsAct=0.76 revEst=18300052631 revAct=21928000000 lastUpdated=2025-04-24
+      EPS: basis x1; ref consensus in FMP basis = 0.6800; estimate 0.68 -> near CONSENSUS (frozen) (t=1.00)
+      REV: ref consensus in FMP basis = 21.32B; estimate 18.30B -> near CONSENSUS (frozen) (t=5.96)
+  --- NVDA FY18Q3 (~adj)  (NVDA 2017-11-09)
+      FMP row: date=2017-11-09 epsEst=0.02 epsAct=0.03 revEst=1863037593 revAct=2636000000 lastUpdated=2026-03-25
+      EPS: basis x0.02256; ref consensus in FMP basis = 0.0208; estimate 0.02 -> near CONSENSUS (frozen) (t=1.08)
+      REV: no contemporaneous consensus pinned (count only)
+  --- FB Q2'18 (rev MISS - decisive)  (META 2018-07-25)
+      FMP row: date=2018-07-25 epsEst=1.72 epsAct=1.74 revEst=13078919540 revAct=13231000000 lastUpdated=2025-04-25
+      EPS: basis x1; ref consensus in FMP basis = 1.7200; estimate 1.72 -> near CONSENSUS (frozen) (t=1.00)
+      REV: ref consensus in FMP basis = 13.36B; estimate 13.08B -> near ACTUAL (backfill?) (t=-1.17)
+      DECISIVE: revenue consensus must sit ABOVE actual (it was a miss) -> estimate AT/BELOW actual: CONTAMINATION
+  --- AAPL FY18Q4  (AAPL 2018-11-01)
+      FMP row: date=2018-11-01 epsEst=0.7 epsAct=0.73 revEst=60315070000 revAct=62900000000 lastUpdated=2026-06-04
+      EPS: basis x0.2509; ref consensus in FMP basis = 0.6999; estimate 0.7 -> near CONSENSUS (frozen) (t=1.00)
+      REV: ref consensus in FMP basis = 61.49B; estimate 60.32B -> near CONSENSUS (frozen) (t=1.83)
+  --- NVDA FY22Q3 (~adj)  (NVDA 2021-11-17)
+      FMP row: date=2021-11-17 epsEst=0.11 epsAct=0.12 revEst=7413390000 revAct=7103000000 lastUpdated=2026-03-25
+      EPS: basis x0.1026; ref consensus in FMP basis = 0.1138; estimate 0.11 -> near CONSENSUS (frozen) (t=1.63)
+      REV: ref consensus in FMP basis = 6.80B; estimate 7.41B -> near ACTUAL (backfill?) (t=-1.03)
+
+== 3. Pinned DELISTED small/mid-cap spot-checks ====================
+  --- BBBY (Bed Bath & Beyond, delisted ~2023-05)
+      profile: 'Bed Bath & Beyond Inc.' active=True cik=0001130713
+      bars: 2015-01-02 (close 23.56) .. 2026-07-17 (close 5.03), n=2901
+      identity fingerprint 2015-06-01: close 21.61 (expected 55.0-95.0 adj) -> MISMATCH: history belongs to ANOTHER company (symbol reuse)
+      bars after 2023 year-end: 637 -> ZOMBIE/continued prints
+      earnings since 2015: 46 events (2015-01-08..2026-04-27); epsEstimated 46/46, revenueEstimated 46/46
+      delisted-companies entry: NOT LISTED
+      OTC successor BBBYQ: no bars
+  --- PRTY (Party City, delisted ~2023-01)
+      profile: 'Party City Holdco Inc.' active=False cik=0001592058
+      bars: 2015-04-16 (close 20.7) .. 2023-01-17 (close 0.3742), n=1953
+      identity fingerprint 2015-06-01: close 21.52 (expected 13.0-25.0 adj) -> matches
+      bars after 2023 year-end: 0 -> series stops (ok)
+      earnings since 2015: 31 events (2015-05-14..2022-11-08); epsEstimated 30/31, revenueEstimated 27/31
+      delisted-companies entry: 2023-01-17
+      OTC successor PRTYQ: no bars
+  --- RAD (Rite Aid, delisted ~2023-10)
+      profile: 'Rite Aid Corporation' active=False cik=0000084129
+      bars: 2015-01-02 (close 152.6) .. 2023-11-06 (close 0.2486), n=2227
+      identity fingerprint 2015-06-01: close 173.2 (expected 120.0-200.0 adj) -> matches
+      bars after 2023 year-end: 0 -> series stops (ok)
+      earnings since 2015: 35 events (2015-04-08..2023-10-19); epsEstimated 35/35, revenueEstimated 32/35
+      delisted-companies entry: 2023-10-16
+      OTC successor RADCQ: bars 2015-01-02..2024-09-03 n=2433
+  --- TUP (Tupperware, delisted ~2024-10)
+      profile: 'Tupperware Brands Corporation' active=False cik=0001008654
+      bars: 2015-01-02 (close 62.4) .. 2024-10-14 (close 0.041), n=2462
+      identity fingerprint 2015-06-01: close 65.35 (expected 45.0-80.0 adj) -> matches
+      bars after 2024 year-end: 0 -> series stops (ok)
+      earnings since 2015: 38 events (2015-01-28..2024-04-03); epsEstimated 38/38, revenueEstimated 37/38
+      delisted-companies entry: 2024-10-14
+      OTC successor TUPBQ: no bars
+  --- BIG (Big Lots, delisted ~2024-09)
+      profile: 'Big Lots, Inc.' active=False cik=0000768835
+      bars: 2015-01-02 (close 39.29) .. 2024-10-01 (close 0.1064), n=2453
+      identity fingerprint 2015-06-01: close 44.89 (expected 32.0-55.0 adj) -> matches
+      bars after 2024 year-end: 0 -> series stops (ok)
+      earnings since 2015: 39 events (2015-03-06..2024-09-12); epsEstimated 37/39, revenueEstimated 36/39
+      delisted-companies entry: 2024-09-09
+      OTC successor BIGGQ: bars 2015-01-02..2026-07-14 n=2898
+
+== 4. delisted-companies list characterization =====================
+  total rows reachable: 9325
+  delistedDate range:   2002-01-31 .. 2026-07-15
+  by year: {'2002': 1, '2006': 4, '2007': 3, '2008': 1, '2009': 1, '2010': 6, '2011': 2, '2012': 3, '2013': 5, '2014': 3, '2015': 9, '2016': 102, '2017': 148, '2018': 208, '2019': 69, '2020': 124, '2021': 464, '2022': 991, '2023': 1833, '2024': 1766, '2025': 2315, '2026': 1267}
+  NOTE: if the range starts after 2015, pre-range delistings are NOT
+  enumerable at this tier — the early backtest universe cannot be built
+  survivorship-free from this list alone.
+
+== 5. Revenue/EPS null-rate + exact-match table, year x cap bucket =====
+  METHOD: seeded random sample of symbols (active US 300M-10B screener +
+  delisted list), full per-symbol earnings history, bucketed by FMP daily
+  market cap as of the day BEFORE each report. LIMITATION: the delisted
+  list only reaches back ~4 years, so early-year cells over-represent
+  survivors; treat early small-cap cells as best-available, not unbiased.
+  sample: 450 symbols (300 active, 150 delisted); seed=42
+    ... 50/450 symbols, 1250 events bucketed
+    ... 100/450 symbols, 2601 events bucketed
+    ... 150/450 symbols, 3836 events bucketed
+    ... 200/450 symbols, 5169 events bucketed
+    ... 250/450 symbols, 6567 events bucketed
+    ... 300/450 symbols, 7973 events bucketed
+    ... 350/450 symbols, 8254 events bucketed
+    ... 400/450 symbols, 8525 events bucketed
+
+  8871 in-bucket events; 858 skipped (no mcap); 0 duplicate-row events (same actual within 7 days)
+
+  YEAR  BUCKET        N  revNull%  epsNull%  epsExact%  revExact%
+  2015  300M-1B     175     23.4%     17.1%       7.4%       1.1%
+  2015  1-3B        212     19.3%     11.3%      11.3%       1.4%
+  2015  3-10B       149     14.1%      8.7%       6.0%       3.4%
+  2016  300M-1B     188     19.7%     15.4%       8.0%       3.7%
+  2016  1-3B        228     22.4%     11.8%       8.8%       2.6%
+  2016  3-10B       153     11.1%      7.2%       7.2%       1.3%
+  2017  300M-1B     194     28.9%     23.2%       8.8%       3.1%
+  2017  1-3B        235     20.0%     14.0%       9.4%       3.0%
+  2017  3-10B       190     12.6%      8.4%       9.5%       1.6%
+  2018  300M-1B     196     27.0%     20.4%       5.1%       2.6%
+  2018  1-3B        255     18.0%      9.8%       7.1%       3.9%
+  2018  3-10B       228     11.8%      6.1%       9.2%       1.3%
+  2019  300M-1B     227     30.8%     22.0%       4.8%       7.5%
+  2019  1-3B        242     14.5%      7.4%       5.0%       6.2%
+  2019  3-10B       266      7.5%      5.3%       7.1%       4.5%
+  2020  300M-1B     210     23.3%     10.0%       6.2%       6.7%
+  2020  1-3B        274     15.0%      8.8%       3.3%       2.9%
+  2020  3-10B       243     13.2%      8.2%       4.1%       2.5%
+  2021  300M-1B     196     32.7%     17.9%       4.1%       8.2%
+  2021  1-3B        299     21.1%     15.4%       4.0%       4.7%
+  2021  3-10B       381     13.9%      8.9%       3.7%       4.5%
+  2022  300M-1B     232     28.4%     21.6%       3.4%       0.4%
+  2022  1-3B        395     11.6%      9.1%       5.8%       0.0%
+  2022  3-10B       323      9.0%      6.2%       5.6%       0.0%
+  2023  300M-1B     265     22.6%     18.1%       8.3%       0.0%
+  2023  1-3B        410     12.9%     10.2%       5.6%       0.2%
+  2023  3-10B       275      4.0%      3.6%       6.2%       0.0%
+  2024  300M-1B     248     16.5%     12.9%       4.4%       0.8%
+  2024  1-3B        346      8.7%      6.1%       6.6%       0.3%
+  2024  3-10B       309      4.9%      2.9%       7.4%       0.3%
+  2025  300M-1B     256     14.8%     11.7%       6.6%       0.4%
+  2025  1-3B        329      9.1%      6.7%       8.8%       0.3%
+  2025  3-10B       303      4.3%      3.3%       6.3%       0.0%
+  2026  300M-1B     111     16.2%      9.9%       9.0%       0.9%
+  2026  1-3B        167      7.2%      4.8%       3.6%       0.6%
+  2026  3-10B       161      3.1%      3.1%       3.7%       0.0%
+  --------------------------------------------------------------
+  ALL   300M-1B    2498     23.7%     16.9%       6.2%       2.9%
+  ALL   1-3B       3392     14.6%      9.6%       6.5%       2.0%
+  ALL   3-10B      2981      9.0%      5.9%       6.2%       1.6%
+
+  DECISION INPUTS: epsExact overall 6.3% (rule: >40% suspicious, >60% FAIL); revExact overall 2.1% (rule: full-precision matches should essentially never occur)
+
+== 6. Price adjustment basis fingerprint ===========================
+  AAPL 2015-01-02 close=27.33; raw traded 109.33; split-only adj 27.33 (4:1 in 2020); split+dividend adj ~24.6
+  -> series is SPLIT-adjusted, dividends NOT baked in (total return needs separate dividend data; price signals are consistent)
+
+API calls used: 946 total, by endpoint: {'earnings-calendar': 1, 'earnings': 469, 'analyst-estimates': 2, 'delisted-companies': 96, 'full': 12, 'press-releases': 1, 'earning-call-transcript': 1, 'AAPL': 1, 'profile': 5, 'company-screener': 1, 'historical-market-capitalization': 357}
+Done. Apply the decision rules in docs/data_audit_spec.md for the verdict.

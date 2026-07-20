@@ -1,0 +1,112 @@
+# DriftTrader configuration. Every strategy threshold lives here.
+# Secrets do NOT go here — they live in .env (see .env.example).
+
+universe:
+  market_cap_min: 300_000_000        # $300M
+  market_cap_max: 10_000_000_000     # $10B
+  min_price: 5.0
+  min_adv_notional: 2_000_000        # 20-day average daily $ volume
+  adv_window_days: 20
+  exclude_adrs: true
+  exclude_recent_ipos: true
+  ipo_seasoning_days: 180
+  exclude_pre_revenue_biotech: true
+  pre_revenue_max_revenue: 15_000_000  # biotech below this quarterly revenue = pre-revenue
+
+screen:
+  eps_surprise_min_pct: 0.05         # +5% EPS surprise
+  eps_small_consensus_abs: 0.05      # |consensus| < $0.05 -> use absolute surprise
+  eps_abs_surprise_min: 0.03         # ... >= $0.03
+  revenue_surprise_min_pct: 0.015    # +1.5% revenue surprise
+  # EPS-only gating engaged 2026-07-17 per the pre-agreed audit fallback:
+  # FMP revenue consensus FAILED the freeze audit (FB Q2'18 decisive pin +
+  # dollar-exact matches; docs/audit_runs/fmp_audit_premium_2026-07-17T195249.txt).
+  # Revenue surprise is still computed and recorded as lower-confidence.
+  require_revenue_beat: false
+  guidance_delta_min: 0.0            # midpoint(new guide) vs Street consensus must be > 0
+  raise_z_min_history: 4             # min prior raises to compute raise_z, else raise_z = 0
+  reaction_return_min: 0.03          # reaction-day return >= +3%
+  clv_min: 0.6                       # (close - low) / (high - low)
+  volume_ratio_min: 2.0              # volume >= 2x 20-day ADV
+  gap_fade_open_min: 0.03            # gap-and-fade veto: opened >= +3% ...
+  gap_fade_close_max: 0.01           # ... but closed < +1%
+  gap_fade_clv_max: 0.4              # ... or CLV < 0.4 -> reject
+
+nlp:
+  enabled: true
+  baseline_quarters_min: 4           # deltas vs. same company's prior 4-8 quarters
+  baseline_quarters_max: 8
+  qa_weight: 3.0                     # Q&A weighted 3:1 over prepared remarks
+  veto_quantile: 0.2                 # bottom-quintile nlp_score = veto
+  finbert_model: "ProsusAI/finbert"
+  weights:                           # composite nlp_score = weighted z-sum
+    tone_delta: 0.35
+    qa_features: 0.30
+    numeric_specificity: 0.15
+    filing_diff: 0.20
+  transcript_retry_minutes: [0, 60, 120, 240]   # retry loop after first attempt
+
+ranking:
+  weights:
+    sue_rank: 0.35
+    guidance_delta_rank: 0.25
+    raise_z_rank: 0.15
+    price_confirm_strength: 0.10
+    nlp_score: 0.15
+
+portfolio:
+  capital_base: 10_000
+  max_positions: 10
+  max_weight_per_position: 0.12
+  max_weight_per_sector: 0.30        # GICS sector
+  min_candidates_full_deploy: 3      # fewer -> deploy partial, never lower thresholds
+
+entry:
+  max_chase_pct: 0.02                # cancel if price > decision price + 2%
+
+exit:
+  days_before_next_earnings: 2       # exit 2 trading days BEFORE next confirmed print
+  max_hold_calendar_days: 60
+  trailing_stop_enabled: true
+  trailing_stop_pct: 0.15            # -15%, trailed from highest close since entry
+
+regime:
+  enabled: true
+  spy_ma_days: 200                   # no new entries when SPY < 200-day MA
+  vix_max: 30.0                      # ... or VIX > 30
+
+risk:
+  intraday_drawdown_halt_pct: 0.04   # portfolio down > 4% intraday -> block new entries + page
+  hwm_drawdown_halt_pct: 0.08        # > 8% from high-water mark -> block new entries + page
+  max_order_notional: 2_000          # per-order sanity cap
+  max_moved_from_decision_pct: 0.02  # reject if market moved > 2% from decision price
+  max_orders_per_symbol_per_day: 1
+  # Drawdown halts are live-ops rails (halt + page + human restart). Enforced in
+  # a backtest the HWM halt is an absorbing state (blocked trading -> equity can
+  # never recover to release it) — a measurement bug, fixed 2026-07-20. The
+  # engine still reports the days the live rail would have blocked
+  # (breaker_days). Live execution safety is unaffected by this flag.
+  enforce_breaker_in_backtest: false
+
+backtest:
+  start_date: "2015-01-01"
+  commission_bps: 5                  # per side
+  slippage_bps: 10                   # per side
+  max_adv_fraction: 0.01             # order notional <= 1% of 20-day ADV
+  tbill_annual_rate: 0.045           # idle-cash yield; live mode fetches 13-week T-bill
+  delist_after_missing_sessions: 3   # no bars for N sessions -> treat as delisted
+  delist_recovery_pct: 1.0           # delisting proceeds as fraction of last close (sensitivity: 0.5, 0.0)
+
+ops:
+  timezone: "America/New_York"
+  schedule:
+    calendar_sync: "07:00"
+    reaction_scoring: "16:15"
+    nlp_rescore: "20:00"
+    order_submit_check: "09:20"
+    exit_management: "16:20"
+    weekly_universe_refresh: "sun 10:00"
+  kill_file: "KILL"
+
+database:
+  url: "sqlite:///drifttrader.db"    # Postgres upgrade: postgresql+psycopg://... (see README)
